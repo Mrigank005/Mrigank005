@@ -1,7 +1,9 @@
 <!-- Andi Mandi Jisne copy kiya uski !!!.... -->
+
 <!-- The artwork in assets/ is generated: edit and run assets/src/build.mjs to change a header, button or tech panel. -->
 
 <!-- Banner -->
+
 <p align="center">
   <a href="https://mrigank.is-a.dev/"><img src="assets/banner.png" width="100%" alt="Comic-style banner of Mrigank Singh saying: I build AI products end to end! LLMs, RAG, agents, full stack. mrigank.is-a.dev"></a>
 </p>
@@ -17,18 +19,12 @@
   <a href="https://mrigank.is-a.dev/"><img src="assets/btn-portfolio.png" width="198" alt="Portfolio"></a>
 </p>
 
-<h3 align="center"><img src="assets/header-about.png" width="100%" alt="About me"></h3>
-
-<ul>
-  <li>🤖 Specializing in <strong>AI/ML</strong> while exploring <strong>FullStack Development and Cloud Engineering</strong></li>
-  <li>💡 Ask me about <strong>DSA</strong>, <strong>Python</strong>, <strong>AI/ML</strong>, or <strong>Full Stack Development</strong></li>
-  <li>🎵 I enjoy coding with some <strong>chill music</strong></li>
-  <li>🏓 Ping me for a <strong>Table Tennis match!</strong></li>
-  <li>🌙 <strong>Night owl</strong> - my best code happens after <strong>10 PM</strong></li>
-  <li>☕ Coffee addiction level: <strong>console.log("extreme")</strong></li>
-  <li>🧠 Personal Philosophy: <strong><em>"It's not a bug – it's an undocumented feature."</em></strong></li>
-  <li>🌐 Portfolio: <a href="https://mrigank.is-a.dev/">Check My Portfolio!</a></li>
-</ul>
+<p align="center">
+  <a href="https://mrigank.is-a.dev/"><picture>
+    <source media="(max-width: 600px)" srcset="assets/about-phone.png">
+    <img src="assets/about.png" width="100%" alt="About me. Specializing in AI/ML while exploring FullStack Development and Cloud Engineering. Ask me about DSA, Python, AI/ML, or Full Stack Development. I enjoy coding with some chill music. Ping me for a Table Tennis match! Night owl - my best code happens after 10 PM. Coffee addiction level: console.log("extreme"). Personal philosophy: "It's not a bug - it's an undocumented feature." Portfolio: mrigank.is-a.dev.">
+  </picture></a>
+</p>
 
 <!-- Spotify card: hidden because its login has expired. Sign in again at https://github.com/kittinan/spotify-github-profile, then uncomment.
 <p align="center">
@@ -58,6 +54,17 @@
   <img src="assets/stack-tools.png" width="400" alt="Tools and others: Git, GitHub, VS Code, Google Colab, Unity, Jupyter">
   <img src="assets/stack-cloud.png" width="400" alt="Cloud and DevOps: AWS, Vercel, Render, HuggingFace Spaces, Docker">
   <img src="assets/stack-mobile.png" width="400" alt="Mobile development: React Native, Expo">
+</p>
+
+<h3 align="center"><img src="assets/header-projects.png" width="100%" alt="Projects"></h3>
+
+<p align="center">
+  <a href="https://portage-dev.onrender.com/"><img src="assets/project-portage.png" width="400" alt="Portage: A plugin that lets a coding agent add PayPal to an app built on Stripe, then makes a real sandbox payment and refund to show it works. PayPal AI Hackathon 2026, with Lakshita Deopura (UI/UX)."></a>
+  <a href="https://tellus-web.onrender.com"><img src="assets/project-tellus.png" width="400" alt="Tellus: Ask how the climate is changing somewhere. Tellus answers from 45 years of NASA data and tells you if the trend is real or just weather. NASA Space Apps 2026, with team Numero Uno."></a>
+  <a href="https://github.com/Mrigank005/slm-cross-lingual-transfer"><img src="assets/project-slm.png" width="400" alt="Small model, new languages: What happens when you tune a 3B model on English, then use it in other languages? I ran it on one Colab GPU to find out. Paper accepted at BHASHA 2026, an ICON workshop."></a>
+  <a href="https://lexibot-ai.vercel.app/"><img src="assets/project-lexibot.png" width="400" alt="LexiBot: A legal assistant for everyday questions on Indian consumer, traffic and harassment law. It answers from six Acts and names the one it used."></a>
+  <a href="https://tola-gold.vercel.app"><img src="assets/project-tola.png" width="400" alt="Tola: The same gram of gold has five prices on MCX. Tola shows why, then helps you pick the cheapest contract for what you want to buy. 20th nationally, Hack in Hills '26, with Lakshita Deopura."></a>
+  <a href="https://github.com/github/awesome-copilot/pull/1211"><img src="assets/project-security.png" width="400" alt="Security-review skill: Teaches a coding agent to spot risky dependencies, leaked secrets and unsafe data flow. It suggests fixes and never applies them on its own. Accepted into github/awesome-copilot."></a>
 </p>
 
 <h3 align="center"><img src="assets/header-stats.png" width="100%" alt="My stats"></h3>

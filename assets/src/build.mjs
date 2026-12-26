@@ -1,4 +1,4 @@
-// Renders the README artwork (headers, buttons, tech panels, footer) to PNG.
+// Renders the README artwork (about card, headers, project cards, buttons, tech panels, footer) to PNG.
 // Usage: node assets/src/build.mjs   (Node 22+, Google Chrome; needs internet for fonts and icons)
 // Set CHROME to the browser path if it isn't in the default Windows location.
 import { spawn } from 'node:child_process';
@@ -13,10 +13,30 @@ const K = '#0c0c0c', YELLOW = '#ffd21f', ORANGE = '#ff9f1c', RED = '#ff4b3e', BL
 
 // ---- content: edit here ----
 const HEADERS = [
-  ['about', 'About me', BLUE, 'bubble'],
+  ['projects', 'Projects', YELLOW, 'rocket'],
   ['connect', 'Connect with me', PINK, 'bolt'],
   ['stack', 'Tech stack', GREEN, 'code'],
   ['stats', 'My stats', ORANGE, 'burst'],
+];
+// <b> marks the highlighted words. Keep the alt text in README.md in step with this.
+const ABOUT = [
+  'Specializing in <b>AI/ML</b> while exploring <b>FullStack Development and Cloud Engineering</b>',
+  'Ask me about <b>DSA</b>, <b>Python</b>, <b>AI/ML</b>, or <b>Full Stack Development</b>',
+  'I enjoy coding with some <b>chill music</b>',
+  'Ping me for a <b>Table Tennis match!</b>',
+  '<b>Night owl</b> - my best code happens after <b>10 PM</b>',
+  'Coffee addiction level: <b>console.log("extreme")</b>',
+  'Personal philosophy: <b>"It\'s not a bug - it\'s an undocumented feature."</b>',
+  'Portfolio: <b>mrigank.is-a.dev</b>',
+];
+// file, name, colour, drawing, description, credit (optional), tech, call to action. Laid out in pairs, like the panels.
+const PROJECTS = [
+  ['portage', 'Portage', BLUE, 'card', 'A plugin that lets a coding agent add PayPal to an app built on Stripe, then makes a real sandbox payment and refund to show it works.', 'PayPal AI Hackathon 2026, with Lakshita Deopura (UI/UX)', ['TypeScript', 'MCP', 'Claude Code'], 'See it live'],
+  ['tellus', 'Tellus', GREEN, 'globe', 'Ask how the climate is changing somewhere. Tellus answers from 45 years of NASA data and tells you if the trend is real or just weather.', 'NASA Space Apps 2026, with team Numero Uno', ['React', 'FastAPI', 'MapLibre'], 'See it live'],
+  ['slm', 'Small model, new languages', PINK, 'languages', 'What happens when you tune a 3B model on English, then use it in other languages? I ran it on one Colab GPU to find out.', 'Paper accepted at BHASHA 2026, an ICON workshop', ['Qwen2.5', 'QLoRA', 'PyTorch'], 'Read the code'],
+  ['lexibot', 'LexiBot', ORANGE, 'scales', 'A legal assistant for everyday questions on Indian consumer, traffic and harassment law. It answers from six Acts and names the one it used.', '', ['LangChain', 'Pinecone', 'Gemini'], 'See it live'],
+  ['tola', 'Tola', YELLOW, 'gold', 'The same gram of gold has five prices on MCX. Tola shows why, then helps you pick the cheapest contract for what you want to buy.', "20th nationally, Hack in Hills '26, with Lakshita Deopura", ['Python', 'pandas', 'React'], 'See it live'],
+  ['security', 'Security-review skill', RED, 'shield', 'Teaches a coding agent to spot risky dependencies, leaked secrets and unsafe data flow. It suggests fixes and never applies them on its own.', 'Accepted into github/awesome-copilot', ['Agent Skills', 'AppSec'], 'See the PR'],
 ];
 const BUTTONS = [ // file, label, colour, simple-icons slug or built-in glyph
   ['resume', 'Resume', RED, 'googledrive'],
@@ -89,9 +109,27 @@ const ART = {
   burst: ink('M-50 34V4H-24V34ZM-14 34V-16H12V34ZM22 34V-38H48V34Z', '#fff'),
 };
 
+// Drawings for the project covers, centred on 0,0 and about 110 tall.
+const line = (d, w = 6, c = K) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const text = (x, y, t, size = 34) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Bangers, 'Nirmala UI', 'Segoe UI', sans-serif" font-weight="700" font-size="${size}">${t}</text>`;
+const circle = (x, y, r, f, q = 5) => `<circle cx="${x + q}" cy="${y + q}" r="${r + 2}" fill="${K}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="5"/>`;
+ART.rocket = `<g transform="rotate(48) scale(.92)">${ink('M-12 32L0 62L12 32Z', ORANGE)}${ink('M-18 6L-36 32L-14 28ZM18 6L36 32L14 28Z', RED)}${ink('M0 -58C26 -34 24 8 14 32H-14C-24 8 -26 -34 0 -58Z', '#fff')}<circle cy="-14" r="9" fill="${BLUE}" stroke="${K}" stroke-width="5"/></g>`;
+const COVER = {
+  card: `<g transform="translate(-26 4) rotate(-8)">${ink('M-62 -38H62V38H-62Z', '#fff')}<path d="M-62 -20H62V-2H-62Z" fill="${K}"/><path d="M-48 18H-6" stroke="${K}" stroke-width="7"/><path d="M34 14H50V26H34Z" fill="${PINK}" stroke="${K}" stroke-width="4"/></g><g transform="translate(66 8)">${ink(spikes(0, 0, 42, 30, 11, 0.1), GREEN)}${line('M-15 1L-4 13L17 -11', 9)}</g>`,
+  globe: `<ellipse cx="4" cy="6" rx="92" ry="20" transform="rotate(-16)" fill="none" stroke="${K}" stroke-width="6"/>${circle(0, 0, 48, BLUE)}<path d="M-34 -30C-18 -46 6 -40 4 -24S-12 -14 -14 0S-30 8 -44 -4ZM14 6C26 -4 42 0 45 8C42 28 26 42 14 42C4 34 2 16 14 6Z" fill="${YELLOW}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>${line('M-88 28A92 20 -16 0 0 92 -20', 6)}<g transform="translate(92 -26) rotate(20)">${ink('M-10 -9H10V9H-10Z', '#fff', 4, 3)}<path d="M-28 -6H-12V6H-28ZM12 -6H28V6H12Z" fill="${RED}" stroke="${K}" stroke-width="4"/></g>`,
+  languages: `<g transform="translate(-68 -8)">${ink('M-36 -34H36V22H4L-14 42L-14 22H-36Z', '#fff')}${text(0, 8, 'A', 40)}</g><g transform="translate(74 -8)">${ink('M-36 -34H36V22H14V42L-4 22H-36Z', YELLOW)}${text(0, 8, 'ع', 38)}</g><g transform="translate(3 14)">${ink('M-34 -34H34V24H8L0 40L-8 24H-34Z', GREEN)}${text(0, 9, 'अ', 38)}</g>`,
+  scales: `${line('M5 -41V49M-29 53H39', 9)}${ink('M-34 44H34V54H-34Z', '#fff', 5, 4)}${ink('M-5 -42H5V44H-5Z', '#fff', 5, 4)}${ink('M-70 -34L70 -46V-36L-70 -24Z', YELLOW, 5, 4)}${line('M-64 -26L-88 16M-64 -26L-40 16M64 -38L40 4M64 -38L88 4', 4)}${ink('M-94 16H-34C-38 40 -90 40 -94 16Z', BLUE, 5, 4)}${ink('M34 4H94C90 28 38 28 34 4Z', RED, 5, 4)}${circle(0, -46, 9, '#fff', 3)}`,
+  gold: `${[[-46, 18], [46, 18], [0, -24]].map(([x, y]) => `<g transform="translate(${x} ${y})">${ink('M-28 -18H28L42 20H-42Z', ORANGE)}<path d="M-20 -8H16" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`).join('')}${star(82, -30, 15, '#fff')}${star(-78, -26, 12, '#fff', 0.2)}`,
+  shield: `${ink('M0 -56L46 -40V-4C46 28 22 46 0 56C-22 46 -46 28 -46 -4V-40Z', '#fff', 6, 6)}<path d="M0 -40L32 -29V-4C32 18 16 32 0 40Z" fill="${BLUE}"/>${line('M-20 -2L-5 15L23 -17', 11)}${star(-84, -8, 15, YELLOW)}${star(84, 16, 15, GREEN, 0.1)}`,
+};
+
 const header = ([id, title, fill, art]) => `<div class="shot header" id="header-${id}" style="background:${fill}">
   <svg class="bg" viewBox="0 0 820 116" preserveAspectRatio="xMidYMid slice">${dots(820, 380, 116, '#fff', 6)}${dots(0, 150, 116, '#fff', 5)}<g transform="translate(700 54) scale(.9)">${ART[art]}</g>${star(596, 40, 17, '#fff')}${star(790, 88, 13, YELLOW, 0.2)}</svg>
   <b>${title}</b></div>`;
+const about = (id, w) => `<div class="shot about ${id}" id="${id}" style="width:${w}px"><div class="top"><svg class="bg" viewBox="0 0 ${w} 104" preserveAspectRatio="xMaxYMid slice">${dots(w, w * 0.45, 104, '#fff', 6)}<g transform="translate(${w - (w > 500 ? 110 : 62)} 50) scale(${w > 500 ? 0.9 : 0.62})">${ART.bubble}</g>${w > 500 ? star(596, 40, 17, '#fff') + star(780, 82, 13, YELLOW, 0.2) : ''}</svg><strong>About me</strong></div>
+  <ul>${ABOUT.map((t, i) => `<li><svg viewBox="-20 -20 40 40">${star(0, 0, 14, [YELLOW, PINK, BLUE, GREEN][i % 4])}</svg><span>${t}</span></li>`).join('')}</ul></div>`;
+const project = ([id, name, fill, art, desc, credit, tech, cta]) => `<div class="shot panel" id="project-${id}"><div class="body card"><div class="cover" style="background:${fill}"><svg class="bg" viewBox="0 0 370 146" preserveAspectRatio="xMidYMid slice">${rays(185, 73, '#ffffff66', 12)}${dots(0, 90, 146, '#ffffffb3')}${dots(370, 280, 146, '#ffffffb3')}<g transform="translate(185 73)">${COVER[art]}</g></svg></div>
+  <h4>${name}</h4><p>${desc}</p>${credit ? `<p class="credit">${credit}</p>` : ''}<div class="tags">${tech.map((t) => `<i>${t}</i>`).join('')}</div><div class="cta">${cta}<svg viewBox="0 0 30 20"><path d="M2 10H26M17 2L26 10L17 18" fill="none" stroke="${YELLOW}" stroke-width="4"/></svg></div></div></div>`;
 const button = ([id, label, fill, icon]) => `<div class="shot sticker" id="btn-${id}"><div class="btn" style="background:${fill}">${ic(icon)}<span>${label}</span></div></div>`;
 const panel = ([id, title, fill, items, art]) => `<div class="shot panel" id="stack-${id}"><div class="body" style="background:${fill}"><svg class="bg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMin slice">${dots(400, 150, 400, '#ffffffa6', 5)}</svg>
   <h3>${title}</h3><div class="chips">${Object.entries(items).map(([n, s]) => `<span>${ic(s)}${n}</span>`).join('')}</div>${art ? `<svg class="art" viewBox="-150 -56 300 112">${ART[art]}</svg>` : ''}</div></div>`;
@@ -103,7 +141,7 @@ const footer = `<div class="shot footer" id="footer"><svg class="bg" viewBox="0 
 
 const greeting = `<div class="shot sticker" id="greeting"><div class="hello">Hi everyone, I'm <em>Mrigank Singh!</em></div></div>`;
 
-const page = () => `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo+Black&display=block"><style>
+const page = () => `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=block"><style>
 *{box-sizing:border-box;margin:0}body{width:860px;padding:10px;color:${K};font:400 24px/1 Bangers}
 .shot{margin-bottom:20px;position:relative}.bg{position:absolute;inset:0;width:100%;height:100%}
 .header{width:820px;height:116px;border:6px solid ${K};overflow:hidden}
@@ -123,9 +161,21 @@ h3{position:relative;display:inline-block;margin:0 0 16px -13px;background:${K};
 .chips span{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid ${K};box-shadow:4px 4px 0 ${K};font-size:23px;letter-spacing:.8px;padding:7px 10px 5px;white-space:nowrap}
 .chips .ic{margin-top:-2px}
 .art{position:absolute;left:50%;bottom:12px;width:260px;margin-left:-130px}
+.about{border:6px solid ${K};background:#fff;font:700 24px/32px 'Comic Neue'}
+.about .top{position:relative;height:104px;background:${BLUE};border-bottom:6px solid ${K};overflow:hidden}
+.about strong{position:absolute;left:26px;top:12px;font:400 54px/1 Bangers;letter-spacing:2px;background:#fff;border:5px solid ${K};box-shadow:7px 7px 0 ${K};padding:9px 20px 5px;transform:rotate(-1.5deg)}
+.about ul{list-style:none;padding:24px 28px 20px}.about li{display:flex;gap:12px;margin-bottom:10px}.about li svg{width:32px;height:32px;flex:none}
+.about b{background:linear-gradient(transparent 58%,${YELLOW} 58%,${YELLOW} 94%,transparent 94%)}
+.about-phone{font-size:21px;line-height:27px}.about-phone strong{left:14px;top:18px;font-size:42px}.about-phone ul{padding:20px 14px 12px}.about-phone li{gap:9px;margin-bottom:12px}.about-phone li svg{width:27px;height:27px}
+.panel .card{display:flex;flex-direction:column;background:#fff;padding:0;font:700 19px/25px 'Comic Neue'}
+.cover{position:relative;height:146px;border-bottom:5px solid ${K};overflow:hidden}
+.card h4{font:400 34px/1 Bangers;letter-spacing:1.2px;padding:17px 16px 8px}.card p{padding:0 16px}
+.card .credit{font-size:16.5px;line-height:21px;margin:11px 16px 0;padding:0 0 0 10px;border-left:6px solid ${RED}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px;margin-top:auto}.tags i{font:400 18px/1 Bangers;letter-spacing:.8px;border:3px solid ${K};background:${YELLOW};padding:5px 8px 3px}
+.cta{background:${K};color:${YELLOW};font:400 25px/1 Bangers;letter-spacing:1.2px;padding:11px 16px 8px;display:flex;justify-content:space-between;align-items:center}.cta svg{width:30px;height:20px;margin-top:-3px}
 .footer{width:820px;height:190px;border:6px solid ${K};background:${YELLOW};overflow:hidden}
 .footer b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);font:400 46px/1 Bangers;letter-spacing:2px;white-space:nowrap;background:#fff;border:5px solid ${K};box-shadow:8px 8px 0 ${K};padding:14px 22px 9px}
-</style>${greeting}${HEADERS.map(header).join('')}${BUTTONS.map(button).join('')}<div class="grid">${PANELS.map(panel).join('')}</div>${footer}`;
+</style>${greeting}${about('about', 820)}${about('about-phone', 400)}${HEADERS.map(header).join('')}${BUTTONS.map(button).join('')}<div class="grid">${PROJECTS.map(project).join('')}</div><div class="grid">${PANELS.map(panel).join('')}</div>${footer}`;
 
 const slugs = new Set([...BUTTONS.map((b) => b[3]), ...PANELS.flatMap((p) => Object.values(p[3]))]);
 await Promise.all([...slugs].map(async (s) => { icons[s] = await loadIcon(s); }));
@@ -152,8 +202,8 @@ try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   sessionId = (await send('Target.attachToTarget', { targetId, flatten: true })).sessionId;
   await send('Page.navigate', { url: 'file:///' + join(dir, 'page.html').replaceAll('\\', '/') });
-  const ok = await evaluate(`new Promise(r=>{const go=()=>document.readyState==='complete'?document.fonts.load('24px Bangers').then(f=>r(f.length>0)):setTimeout(go,50);go()})`);
-  if (!ok) throw new Error('Bangers font did not load');
+  const ok = await evaluate(`new Promise(r=>{const go=()=>document.readyState==='complete'?Promise.all(['24px Bangers','700 24px "Comic Neue"'].map(f=>document.fonts.load(f))).then(f=>r(f.every(x=>x.length))):setTimeout(go,50);go()})`);
+  if (!ok) throw new Error('Web fonts did not load');
   await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
   const boxes = await evaluate(`[...document.querySelectorAll('.shot')].map(e=>{const b=e.getBoundingClientRect();return{id:e.id,x:b.x+scrollX,y:b.y+scrollY,width:b.width,height:b.height}})`);
   for (const { id: name, ...clip } of boxes) {
